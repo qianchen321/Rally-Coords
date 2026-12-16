@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "chat_coords_rebuilt",
+  "version": "${version}",
+  "name": "Rally Coords",
+  "description": "A client-side coordinate menu, Nether coordinate conversion, and quick chat sharing.",
+  "environment": "client",
+  "license": "MIT",
+  "entrypoints": { "client": ["dev.chatcoords.rebuilt.ChatCoordsClient"] },
+  "depends": {
+    "minecraft": "1.21",
+    "java": ">=21",
+    "fabricloader": ">=0.15.11",
+    "fabric-api": "*"
+  }
+}

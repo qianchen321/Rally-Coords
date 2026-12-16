@@ -1,0 +1,44 @@
+plugins {
+    id 'fabric-loom' version "${loom_version}"
+}
+
+group = 'dev.chatcoords'
+version = project.mod_version
+
+base {
+    archivesName = 'rally-coords'
+}
+
+loom {
+    splitEnvironmentSourceSets()
+    mods {
+        chat_coords_rebuilt {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings "net.fabricmc:yarn:${yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand(version: project.version) }
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+jar { from('LICENSE') }
